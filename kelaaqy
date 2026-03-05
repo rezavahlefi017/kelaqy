@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>For Kaila ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+overflow:hidden;
+background: radial-gradient(circle at 20% 20%, #1a0033, #000000 70%);
+}
+
+/* galaxy stars */
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+.container{
+z-index:2;
+max-width:600px;
+padding:40px;
+backdrop-filter: blur(8px);
+border-radius:20px;
+}
+
+h1{
+font-size:45px;
+margin-bottom:20px;
+letter-spacing:2px;
+}
+
+p{
+font-size:20px;
+line-height:1.6;
+opacity:0.9;
+}
+
+button{
+margin-top:30px;
+padding:12px 28px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#ff4fa3;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff77b7;
+}
+
+.fade{
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container fade">
+
+<h1>Kaila Qurrota Ayun 💙</h1>
+
+<p id="text">
+aku minta maaf kalau aku sering bikin kamu ga mood.
+</p>
+
+<button onclick="next()">klik ya</button>
+
+</div>
+
+
+<!-- musik -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/rtOvBOTyX00?autoplay=1&loop=1&playlist=rtOvBOTyX00"
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+
+<script>
+
+const messages = [
+
+"aku minta maaf kalau aku sering bikin kamu ga mood.",
+
+"i love you.",
+
+"i miss you."
+
+]
+
+let index = 0
+
+function next(){
+
+index++
+
+if(index < messages.length){
+
+document.getElementById("text").innerHTML = messages[index]
+
+}else{
+
+document.getElementById("text").innerHTML = "💙"
+
+}
+
+}
+
+/* generate stars */
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement("div")
+star.className="star"
+
+star.style.top=Math.random()*100+"vh"
+star.style.left=Math.random()*100+"vw"
+
+star.style.animationDuration=(Math.random()*3+2)+"s"
+
+document.body.appendChild(star)
+
+}
+
+</script>
+
+</body>
+</html>
